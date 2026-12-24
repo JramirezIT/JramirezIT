@@ -1,16 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Jose Ramirez, Systems Engineer. Microsoft 365, Intune, Entra ID and Windows Server.">
-<rect width="1200" height="300" rx="14" fill="#eaf2fa"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Jose Ramirez, Systems Engineer. A PowerShell window moves four sample users to a new company domain.">
+<style>@keyframes in{from{opacity:0}to{opacity:1}}@keyframes out{from{opacity:1}to{opacity:0}}.a{animation:in .35s both}.o{opacity:0;animation:out .35s both}@media (prefers-reduced-motion:reduce){.a,.o{animation:none}}</style>
+<rect width="1200" height="400" rx="16" fill="#eaf2fa"/>
 <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<text x="64" y="128" font-size="64" font-weight="700" fill="#12263a">Jose Ramirez</text>
-<text x="66" y="178" font-size="30" fill="#0a62b0">Systems Engineer</text>
-<text x="66" y="224" font-size="23" fill="#48607a">Microsoft 365, Intune, Entra ID and Windows Server</text>
+<text x="56" y="150" font-size="68" font-weight="700" fill="#10243a">Jose</text>
+<text x="56" y="222" font-size="68" font-weight="700" fill="#10243a">Ramirez</text>
+<text x="58" y="272" font-size="30" fill="#0a63b0">Systems Engineer</text>
+<text x="58" y="312" font-size="21" fill="#48617a">Microsoft 365, Intune, Entra ID, Windows Server</text>
 </g>
-<g font-family="Consolas, Menlo, monospace" font-size="19">
-<rect x="744" y="56" width="392" height="188" rx="10" fill="none" stroke="#b4cbe2" stroke-width="2"/>
-<path d="M744 90h392" stroke="#b4cbe2" stroke-width="2"/>
-<text x="764" y="80" font-size="15" fill="#48607a">PowerShell</text>
-<text x="764" y="126" fill="#12263a"><tspan fill="#0a62b0">PS&gt;</tspan> Get-Engineer | Select *</text>
-<text xml:space="preserve" x="764" y="162" fill="#48607a">Experience : <tspan fill="#12263a">12 years</tspan></text>
-<text xml:space="preserve" x="764" y="190" fill="#48607a">Languages  : <tspan fill="#12263a">English, Spanish</tspan></text>
-<text xml:space="preserve" x="764" y="218" fill="#48607a">Works      : <tspan fill="#12263a">Remote, US Central</tspan></text>
+<rect x="576" y="48" width="576" height="304" rx="12" fill="#ffffff" stroke="#b9cfe3" stroke-width="2"/>
+<path d="M576 88h576" stroke="#b9cfe3" stroke-width="2"/>
+<text x="604" y="75" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#48617a">PowerShell</text>
+<g font-family="Consolas, Menlo, monospace" font-size="18">
+<text x="604" y="122" fill="#10243a"><tspan fill="#0a63b0">PS&gt;</tspan> .\Set-ADUserUpnDomain.ps1 `</text>
+<text x="604" y="148" fill="#48617a" font-size="16">-OldDomain old-company.com -NewDomain new-company.com</text>
+<text x="604" y="192" fill="#10243a">alex.rivera</text><text class="o" style="animation-delay:1.2s" x="744" y="192" fill="#a24d0c">@old-company.com</text><g class="a" style="animation-delay:1.4s"><text x="744" y="192" fill="#0a63b0">@new-company.com</text><text x="960" y="192" fill="#0b7a4b">Changed</text></g><text x="604" y="224" fill="#10243a">sam.chen</text><text class="o" style="animation-delay:1.7999999999999998s" x="744" y="224" fill="#a24d0c">@old-company.com</text><g class="a" style="animation-delay:1.9999999999999998s"><text x="744" y="224" fill="#0a63b0">@new-company.com</text><text x="960" y="224" fill="#0b7a4b">Changed</text></g><text x="604" y="256" fill="#10243a">priya.patel</text><text class="o" style="animation-delay:2.4s" x="744" y="256" fill="#a24d0c">@old-company.com</text><g class="a" style="animation-delay:2.6s"><text x="744" y="256" fill="#0a63b0">@new-company.com</text><text x="960" y="256" fill="#0b7a4b">Changed</text></g><text x="604" y="288" fill="#10243a">jordan.lee</text><text class="o" style="animation-delay:3.0s" x="744" y="288" fill="#a24d0c">@old-company.com</text><g class="a" style="animation-delay:3.2s"><text x="744" y="288" fill="#0a63b0">@new-company.com</text><text x="960" y="288" fill="#0b7a4b">Changed</text></g>
+<g class="a" style="animation-delay:3.8s"><text x="604" y="330" fill="#0a63b0">PS&gt;</text></g>
 </g></svg>
