@@ -12,7 +12,9 @@ I'm a systems engineer with 12 years in healthcare, legal, manufacturing and man
   <img alt="12 years in IT. 250+ endpoints on zero-touch Intune. About 98% compliant with CIS baselines. 40+ sites moved to SharePoint Online." src="assets/stats-light.svg" width="100%">
 </picture>
 
-## My favorite script
+## My favorite scripts
+
+### Many company domains into one
 
 When a company grows by buying others, one Microsoft 365 tenant can end up with people signing in under many different domains, with a mess of aliases behind them. This script moves everyone to one main domain without breaking their email. It is a rebuilt, general version of one I wrote and used at work.
 
@@ -35,6 +37,22 @@ if ($onMainDomain.Count -eq 0) { return $preferred[0] }
 ```
 
 [**Read the full script**](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/EntraID/Set-TenantPrimaryDomain.ps1) · [**See its tests**](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/tests/Toolkit.Tests.ps1)
+
+### Hands-off Autopilot enrollment
+
+This one was a game changer for a live Intune rollout of 250+ endpoints. It reads a PC's hardware ID and registers it with Windows Autopilot, with nobody signing in or typing anything. Intune then handles the setup.
+
+At work I used and adapted [David Brook's unattended script](https://euc365.com/post/enrol-devices-to-autopilot-unattended/). The separate version in my toolkit adds three things:
+
+- **A whole list at once**, from a CSV of new PCs.
+- **Certificate sign-in**, so no password sits in the script.
+- **A real result for every PC**, so a failed one is not missed.
+
+```powershell
+.\Register-AutopilotDevice.ps1 -CsvPath .\new-laptops.csv -GroupTag Sales
+```
+
+[**Read the full script**](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/Endpoint/Register-AutopilotDevice.ps1)
 
 ## Projects
 
@@ -85,5 +103,3 @@ I got ahead in IT by following [BTNHD](https://github.com/btnhd/BTNHD) on YouTub
 | **SCOM** | [Server prerequisites](https://github.com/btnhd/BTNHD/blob/master/SCOM/Install-WindowsFeatures.ps1), [Move to TLS 1.2](https://github.com/btnhd/BTNHD/blob/master/SCOM/Invoke-EnforceSCOMTLS1.2.ps1) |
 | **Active Directory and DNS** | [Bulk user creation](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Create%20Multiple%20AD%20Users/AD%20-%20Create%20Multiple%20AD%20User%20with%20Spreadsheet.ps1), [Group members](https://github.com/btnhd/BTNHD/blob/master/PowerShell/AD%20-%20Get%20Members%20from%20a%20Group.ps1), [DNS backup](https://github.com/btnhd/BTNHD/blob/master/PowerShell/DNS%20-%20Backup%20DNS%20Records.ps1) |
 | **Company PCs** | [Old profile cleanup](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Workstation%20-%20Remove%20User%20Profiles%20with%20Excluded%20List%20Provided.ps1), [Local admin password change](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Workstation%20-%20Change%20Local%20Administrator%20Password.ps1), [Offline RSAT install](https://github.com/btnhd/BTNHD/blob/master/PowerShell/RSAT%20Offline/Install-RSAT-Offline.ps1) |
-
-For Intune enrollment, I adapted [David Brook's unattended Autopilot script](https://euc365.com/post/enrol-devices-to-autopilot-unattended/) at work. [The version in my toolkit](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/Endpoint/Register-AutopilotDevice.ps1) is a separate script that handles a whole list of PCs and signs in with a certificate, so no password sits in the script.
