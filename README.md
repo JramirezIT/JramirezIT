@@ -78,8 +78,6 @@ At work I used and adapted [David Brook's unattended script](https://euc365.com/
 - Monitored servers with SCOM, and moved it to TLS 1.2
 - Scripted bulk Active Directory accounts, DNS backups, old profile cleanup and offline RSAT installs
 
-See [the scripts behind this work](#how-i-got-here).
-
 ## Tools I work with
 
 | Area | Tools |
@@ -94,12 +92,9 @@ See [the scripts behind this work](#how-i-got-here).
 
 ## How I got here
 
-I got ahead in IT by following [BTNHD](https://github.com/btnhd/BTNHD) on YouTube and GitHub, then putting those scripts to work, mostly at managed service providers. I've used almost all of them on the job. BTNHD wrote these. The projects above are separate.
+Thank you to [BTNHD](https://github.com/btnhd/BTNHD), whose YouTube channel and scripts helped me get ahead in IT. BTNHD wrote these four, and I've put them to work on the job:
 
-| Work | BTNHD scripts I've used |
-|---|---|
-| **Windows imaging** | [MDT deployment rules](https://github.com/btnhd/BTNHD/blob/master/MDT/BTNHD_customsettings_TEMPLATE.txt), [Create a WIM image](https://github.com/btnhd/BTNHD/blob/master/Create%20WIM%20script/create_WIM.ps1), [Remove apps from a Windows ISO](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Remove%20Apps%20from%20Windows%20ISO%20Image.ps1), [DHCP for network boot](https://github.com/btnhd/BTNHD/blob/master/PowerShell/DHCP%20-%20Configure%20PXE%20for%20WDS%20Server.ps1) |
-| **SCCM and WSUS** | [Edge device collection](https://github.com/btnhd/BTNHD/blob/master/Create%20Microsoft%20Edge%20Device%20Collection%20in%20SCCM%20Query.sql), [WSUS database fix](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Server%20-%20WSUS%20Post%20Deployment%20Database%20Fix.ps1) |
-| **SCOM** | [Server prerequisites](https://github.com/btnhd/BTNHD/blob/master/SCOM/Install-WindowsFeatures.ps1), [Move to TLS 1.2](https://github.com/btnhd/BTNHD/blob/master/SCOM/Invoke-EnforceSCOMTLS1.2.ps1) |
-| **Active Directory and DNS** | [Bulk user creation](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Create%20Multiple%20AD%20Users/AD%20-%20Create%20Multiple%20AD%20User%20with%20Spreadsheet.ps1), [Group members](https://github.com/btnhd/BTNHD/blob/master/PowerShell/AD%20-%20Get%20Members%20from%20a%20Group.ps1), [DNS backup](https://github.com/btnhd/BTNHD/blob/master/PowerShell/DNS%20-%20Backup%20DNS%20Records.ps1) |
-| **Company PCs** | [Old profile cleanup](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Workstation%20-%20Remove%20User%20Profiles%20with%20Excluded%20List%20Provided.ps1), [Local admin password change](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Workstation%20-%20Change%20Local%20Administrator%20Password.ps1), [Offline RSAT install](https://github.com/btnhd/BTNHD/blob/master/PowerShell/RSAT%20Offline/Install-RSAT-Offline.ps1) |
+- [Bulk Active Directory user creation](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Create%20Multiple%20AD%20Users/AD%20-%20Create%20Multiple%20AD%20User%20with%20Spreadsheet.ps1)
+- [Microsoft Edge device collection for SCCM](https://github.com/btnhd/BTNHD/blob/master/Create%20Microsoft%20Edge%20Device%20Collection%20in%20SCCM%20Query.sql)
+- [MDT deployment rules](https://github.com/btnhd/BTNHD/blob/master/MDT/BTNHD_customsettings_TEMPLATE.txt)
+- [Moving SCOM to TLS 1.2](https://github.com/btnhd/BTNHD/blob/master/SCOM/Invoke-EnforceSCOMTLS1.2.ps1)
