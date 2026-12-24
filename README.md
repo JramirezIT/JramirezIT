@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Jose Ramirez, Systems Engineer. A PowerShell window moves four sample users to a new company domain." src="assets/header-light.svg" width="100%">
+  <img alt="Jose Ramirez, Systems Engineer. A PowerShell window moves four sample users from different domains to one main domain." src="assets/header-light.svg" width="100%">
 </picture>
 
 I'm a systems engineer with 12 years in healthcare, legal, manufacturing and managed-services IT. I build and secure Microsoft 365 environments, move companies off old file servers, and write scripts so the same problem doesn't need fixing twice.
@@ -14,19 +14,33 @@ I'm a systems engineer with 12 years in healthcare, legal, manufacturing and man
 
 ## My favorite script
 
-When a company changes its name, every employee needs a new sign-in. This script moves them all to the new domain in one run. It previews the change first, skips names already in use, and records each old and new name so it can be reversed.
+When a company grows by buying others, one Microsoft 365 tenant can end up with people signing in under many different domains, with a mess of aliases behind them. This script moves everyone to one main domain without breaking their email. It is a rebuilt, general version of one I wrote and used at work.
+
+It works in four steps:
+
+1. **Search** every person's sign-in name and aliases, plus every group and contact address in the tenant.
+2. **Pick** the right address for each person, and flag clashes, such as two people named Sam from different companies.
+3. **Move** the primary address and sign-in name, and keep all the others as aliases so email keeps flowing.
+4. **Report** every old and new value to a CSV, which can also undo the run.
+
+This is the part that picks the right address:
 
 ```powershell
-.\Set-ADUserUpnDomain.ps1 -OldDomain old-company.com -NewDomain new-company.com -WhatIf
+foreach ($address in $preferred) {
+    if ($onMainDomain -contains $address) { return $address }
+}
+if ($onMainDomain.Count -eq 1) { return $onMainDomain[0] }
+if ($onMainDomain.Count -eq 0) { return $preferred[0] }
+# Several main-domain addresses and no clear match: return nothing, so a person decides.
 ```
 
-[**Active Directory version**](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/ActiveDirectory/Set-ADUserUpnDomain.ps1) · [**Entra ID version**](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/EntraID/Set-EntraUserUpnDomain.ps1)
+[**Read the full script**](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/EntraID/Set-TenantPrimaryDomain.ps1) · [**See its tests**](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/tests/Toolkit.Tests.ps1)
 
 ## Projects
 
 | Project | What it does |
 |---|---|
-| [**powershell-admin-toolkit**](https://github.com/JramirezIT/powershell-admin-toolkit) | Manages users, groups, PCs and mailboxes in Entra ID, Active Directory and Exchange Online |
+| [**powershell-admin-toolkit**](https://github.com/JramirezIT/powershell-admin-toolkit) | Manages users, groups, PCs and mailboxes in Entra ID, Active Directory, Intune and Exchange Online |
 | [**windows-policy-toolkit**](https://github.com/JramirezIT/windows-policy-toolkit) | Turns off OneDrive and the Microsoft Store with Group Policy or SCCM |
 | [**files-com-batch-sync**](https://github.com/JramirezIT/files-com-batch-sync) | Runs scheduled uploads and downloads in batch, with retries, logging, locking and exit codes |
 | [**migration-runbook**](https://github.com/JramirezIT/migration-runbook) | Walks through a Microsoft 365 or file server migration, from discovery to handover |
@@ -71,3 +85,5 @@ I got ahead in IT by following [BTNHD](https://github.com/btnhd/BTNHD) on YouTub
 | **SCOM** | [Server prerequisites](https://github.com/btnhd/BTNHD/blob/master/SCOM/Install-WindowsFeatures.ps1), [Move to TLS 1.2](https://github.com/btnhd/BTNHD/blob/master/SCOM/Invoke-EnforceSCOMTLS1.2.ps1) |
 | **Active Directory and DNS** | [Bulk user creation](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Create%20Multiple%20AD%20Users/AD%20-%20Create%20Multiple%20AD%20User%20with%20Spreadsheet.ps1), [Group members](https://github.com/btnhd/BTNHD/blob/master/PowerShell/AD%20-%20Get%20Members%20from%20a%20Group.ps1), [DNS backup](https://github.com/btnhd/BTNHD/blob/master/PowerShell/DNS%20-%20Backup%20DNS%20Records.ps1) |
 | **Company PCs** | [Old profile cleanup](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Workstation%20-%20Remove%20User%20Profiles%20with%20Excluded%20List%20Provided.ps1), [Local admin password change](https://github.com/btnhd/BTNHD/blob/master/PowerShell/Workstation%20-%20Change%20Local%20Administrator%20Password.ps1), [Offline RSAT install](https://github.com/btnhd/BTNHD/blob/master/PowerShell/RSAT%20Offline/Install-RSAT-Offline.ps1) |
+
+For Intune enrollment, I adapted [David Brook's unattended Autopilot script](https://euc365.com/post/enrol-devices-to-autopilot-unattended/) at work. [The version in my toolkit](https://github.com/JramirezIT/powershell-admin-toolkit/blob/main/Endpoint/Register-AutopilotDevice.ps1) is a separate script that handles a whole list of PCs and signs in with a certificate, so no password sits in the script.
