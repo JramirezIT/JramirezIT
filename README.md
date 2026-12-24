@@ -28,13 +28,13 @@ I'm a systems engineer with 12 years in healthcare, legal, manufacturing and man
 | Area | Tools |
 |---|---|
 | **Microsoft 365** | Exchange Online, SharePoint Online, OneDrive, Teams and Teams Phone, Purview |
-| **Endpoint** | Intune, Windows, macOS, iOS, NinjaOne |
+| **Endpoint** | Intune, SCCM, MDT, Windows, macOS, iOS, NinjaOne |
 | **Identity** | Entra ID, Active Directory, Conditional Access, MFA, SSO, PIM, Group Policy |
-| **Servers and network** | Windows Server, Hyper-V, DNS, DHCP, VPN, Citrix, SonicWall, Meraki |
+| **Servers and network** | Windows Server, Hyper-V, WSUS, SCOM, DNS, DHCP, VPN, Citrix, SonicWall, Meraki |
 | **Security** | Microsoft Defender, SentinelOne, Sophos, ThreatLocker, CIS baselines |
 | **Automation and data** | PowerShell, batch, Microsoft Graph API, Power Automate, PostgreSQL, SQL |
 | **Migrations** | BitTitan, Box Shuttle, tenant-to-tenant, file server to cloud |
 
 ## Where I started
 
-When I first got into IT, I followed the [BTNHD](https://github.com/btnhd/BTNHD) YouTube channel and worked through the scripts and guides shared there. It's still a great place to learn Windows administration.
+When I first got into IT, I followed the [BTNHD](https://github.com/btnhd/BTNHD) YouTube channel. I've since used almost all of the scripts shared there on the job, mostly at managed service providers, along with many of the Group Policy ones in later roles.
