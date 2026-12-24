@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Jose Ramirez, Systems Engineer. Microsoft 365, Intune, Entra ID and Windows Server.">
+<rect width="1200" height="300" rx="14" fill="#0d1b2a"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="64" y="128" font-size="64" font-weight="700" fill="#f2f6fa">Jose Ramirez</text>
+<text x="66" y="178" font-size="30" fill="#5cb8ff">Systems Engineer</text>
+<text x="66" y="224" font-size="23" fill="#a9bccf">Microsoft 365, Intune, Entra ID and Windows Server</text>
+</g>
+<g font-family="Consolas, Menlo, monospace" font-size="19">
+<rect x="744" y="56" width="392" height="188" rx="10" fill="none" stroke="#2c4560" stroke-width="2"/>
+<path d="M744 90h392" stroke="#2c4560" stroke-width="2"/>
+<text x="764" y="80" font-size="15" fill="#a9bccf">PowerShell</text>
+<text x="764" y="126" fill="#f2f6fa"><tspan fill="#5cb8ff">PS&gt;</tspan> Get-Engineer | Select *</text>
+<text xml:space="preserve" x="764" y="162" fill="#a9bccf">Experience : <tspan fill="#f2f6fa">12 years</tspan></text>
+<text xml:space="preserve" x="764" y="190" fill="#a9bccf">Languages  : <tspan fill="#f2f6fa">English, Spanish</tspan></text>
+<text xml:space="preserve" x="764" y="218" fill="#a9bccf">Works      : <tspan fill="#f2f6fa">Remote, US Central</tspan></text>
+</g></svg>
